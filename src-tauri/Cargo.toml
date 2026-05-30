@@ -1,0 +1,46 @@
+[package]
+name = "ate-lite-client"
+version = "1.0.1"
+description = "ATE Lite Client Backend"
+authors = ["Tommy"]
+edition = "2021"
+default-run = "ate-lite-client"
+
+[lib]
+name = "ate_lite_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async & Networking
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["tokio", "macros"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+reqwest = { version = "0.11", features = ["json"] }
+
+# Database & Storage
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "sqlite", "chrono", "uuid"] }
+keyring = "2.1"
+
+# Cryptography & Security
+aes-gcm = "0.10"
+rand = "0.8"
+hex = "0.4"
+sha2 = "0.10"
+hmac = "0.12"
+
+# System & Utilities
+sysinfo = "0.30"
+mac_address = "1.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rfd = "0.17.2"
